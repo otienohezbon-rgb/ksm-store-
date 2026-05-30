@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KSM.store — Offline</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@800&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#1A1A1A,#3D2B1F);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
+    .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:48px 36px;text-align:center;max-width:380px;width:100%}
+    .logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:4px}
+    .logo span{color:#C9A86C}
+    .sub{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:36px}
+    .icon{font-size:72px;margin-bottom:20px;display:block;filter:drop-shadow(0 4px 12px rgba(201,168,108,.3))}
+    h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;margin-bottom:12px;color:#fff}
+    p{color:#C8BFB0;font-size:15px;line-height:1.65;margin-bottom:28px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#C9A86C,#A67C52);color:#fff;border:none;border-radius:12px;padding:14px 28px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;text-decoration:none;transition:all .2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,168,108,.4)}
+    .tip{margin-top:28px;font-size:12px;color:#666;line-height:1.6}
+    .wa{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:#25D366;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none}
+    .cached{margin-top:20px;background:rgba(201,168,108,.1);border:1px solid rgba(201,168,108,.2);border-radius:12px;padding:14px 16px;font-size:13px;color:#C9A86C;font-weight:500}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">KSM<span>.store</span></div>
+    <div class="sub">Kisumu Kenya</div>
+    <span class="icon">📡</span>
+    <h1>You're Offline</h1>
+    <p>It looks like you've lost your internet connection. Check your data bundles or WiFi and try again.</p>
+    <button class="btn" onclick="tryReload()">🔄 Try Again</button>
+    <div class="tip">
+      💡 <strong>Tip:</strong> Connect to WiFi or buy Safaricom/Airtel data bundles to continue shopping.<br/><br/>
+      Need to place an order? WhatsApp us directly — no internet browsing needed!
+    </div>
+    <a class="wa" href="https://wa.me/254748108189?text=Hi KSM.store! I want to place an order but I'm offline. Can you help?">
+      💬 Order via WhatsApp
+    </a>
+    <div class="cached" id="cacheMsg" style="display:none">
+      📦 Some pages may still be available from your last visit — <button onclick="goHome()" style="background:none;border:none;color:#C9A86C;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">Go to cached store →</button>
+    </div>
+  </div>
+  <script>
+    function tryReload() {
+      window.location.reload();
+    }
+    function goHome() {
+      window.location.href = '/';
+    }
+    // Check if cache exists
+    if ('caches' in window) {
+      caches.match('/').then(r => {
+        if (r) document.getElementById('cacheMsg').style.display = 'block';
+      });
+    }
+    // Auto-retry when connection comes back
+    window.addEventListener('online', () => {
+      setTimeout(() => window.location.reload(), 500);
+    });
+  </script>
+</body>
+</html>
